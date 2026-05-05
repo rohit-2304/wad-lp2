@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API</title>
+
+    <script>
+        function fetchapi(){
+            fetch("/users")
+            .then(res => res.json())
+            .then(data => {
+                let html = "";
+
+                data.forEach(u => {
+                    html += `
+                    <li>${u.name} : ${u.email}</li>
+                    `;
+
+                });
+                document.getElementById("list").innerHTML = html;
+
+            })
+
+        }
+    </script>
+</head>
+<body>
+    <h1>Fetch data</h1>
+    <button onclick="fetchapi()" >Fetch</button>
+    <ul id="list"></ul>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Registered Users</h2>
+
+<table border="1" id="table">
+<tr>
+<th>Name</th><th>Email</th><th>Mobile</th>
+<th>DOB</th><th>City</th><th>Address</th>
+</tr>
+</table>
+
+<script>
+
+let users = JSON.parse(localStorage.getItem("users")) || "";
+
+let html = "";
+
+users.forEach(u => {
+    html += `<tr>
+    <td>${u.name}</td>
+    <td>${u.email}</td>
+    <td>${u.mobile}</td>
+    <td>${u.dob}</td>
+    <td>${u.city}</td>
+    <td>${u.address}</td>
+    </tr>`;
+});
+
+document.getElementById("table").innerHTML += html;
+
+</script>
+
+</body>
+</html>

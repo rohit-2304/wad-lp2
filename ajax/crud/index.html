@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>To-Do List</h2>
+
+<input type="text" id="task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+
+// 🔹 Load tasks
+function loadTasks() {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "http://localhost:8080/tasks", true);
+
+    xhr.onload = function() {
+        let data = JSON.parse(xhr.responseText);
+        let html = "";
+
+        data.forEach((t, i) => {
+            html += `<li>
+                ${t}
+                <button onclick="deleteTask(${i})">Delete</button>
+                <button onclick="updateTask(${i})">Edit</button>
+            </li>`;
+        });
+
+        document.getElementById("list").innerHTML = html;
+    };
+
+    xhr.send();
+}
+
+// 🔹 Add
+function addTask() {
+    const task = document.getElementById("task").value();
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("POST", "http://localhost:8080/add", true);
+
+    xhr.onload = loadTasks;
+
+    xhr.send(JSON.stringify(task));
+
+}
+
+// 🔹 Delete
+function deleteTask(i) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "http://localhost:8080/delete", true);
+
+    xhr.onload = loadTasks;
+
+    xhr.send(JSON.stringify({ index: i }));
+}
+
+// 🔹 Update
+function updateTask(i) {
+    let newTask = prompt("Enter new task:");
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "http://localhost:8080/update", true);
+
+    xhr.onload = loadTasks;
+
+    xhr.send(JSON.stringify({ index: i, text: newTask }));
+}
+
+// Load initially
+loadTasks();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+    "pune" : {"temp":30, "humidity":60, "condition":"Sunny"},
+    "mumbai" : {"temp" : 32, "humidity" : 70, "condition":"Humid"}
+}

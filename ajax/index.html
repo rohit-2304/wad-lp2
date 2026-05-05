@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        function getWeather() {
+            var city = document.getElementById("city").value.toLowerCase();
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "data.json",true);
+
+            xhr.onload = function () {
+                if(xhr.status == 200){
+                    var data = JSON.parse(xhr.responseText);
+
+                    if(data[city]){
+                        var w = data[city];
+                        document.getElementById("result").innerHTML = "Temp: " + w.temp + "°C, Humidity: " + w.humidity + "%, Condition: " + w.condition;
+            
+                    }
+                    else{
+                        document.getElementById("result").innerHTML = "City not found";
+                    }
+                }
+            }
+            xhr.send();
+        }   
+    </script>
+
+
+</head>
+<body>
+    <h2>Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Get Weather</button>
+    <p id="result"></p>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Register</h2>
+
+<form onsubmit="register(event)">
+<input type="text" id="name" placeholder="Name" required><br>
+<input type="email" id="email" placeholder="Email" required><br>
+<input type="text" id="mobile" placeholder="Mobile" pattern="[0-9]{10}" required><br>
+<input type="date" id="dob" required><br>
+<input type="text" id="city" placeholder="City" required><br>
+<input type="text" id="address" placeholder="Address" required><br>
+
+<input type="password" id="password" placeholder="Password" minlength="4" required><br>
+
+<button type="submit">Register</button>
+</form>
+
+<hr>
+
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+<input type="text" id="username" placeholder="Username" required><br>
+<input type="password" id="loginPass" placeholder="Password" required><br>
+<button type="submit">Login</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+
+function register(e) {
+    e.preventDefault();
+
+    let user = {
+        name: name.value,
+        email: email.value,
+        mobile: mobile.value,
+        dob: dob.value,
+        city: city.value,
+        address: address.value,
+        password: password.value
+    };
+
+    // AJAX POST simulation
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/register", true);
+
+    xhr.onload = function() {
+
+        // Save to localStorage
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        users.push(user);
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Registered Successfully");
+    };
+
+    xhr.send(JSON.stringify(user));
+}
+
+
+// 🔹 Login
+function login(e) {
+    e.preventDefault();
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let found = users.find(u => 
+        u.name === username.value && u.password === loginPass.value
+    );
+
+    if (found) {
+        document.getElementById("msg").innerText = "Login Success";
+        window.location = "list.html";
+    } else {
+        document.getElementById("msg").innerText = "Invalid Credentials";
+    }
+}
+
+</script>
+
+</body>
+</html>
